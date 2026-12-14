@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Share your academic profile with Jaipuria Institute of Management.">
+  <title>Profile Assessment | Jaipuria Institute of Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    .nav-link[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-panel {
+      animation: drop 0.15s ease-out;
+    }
+
+    @keyframes drop {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="sticky top-0 z-50 bg-white shadow-sm">
+    <!-- Top utility bar -->
+    <div class="border-b border-slate-100 bg-white">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-5 px-5 py-3 lg:px-10">
+        <a href="#" class="flex shrink-0 items-center" aria-label="Jaipuria Institute of Management home">
+          <img src="https://www.jaipuria.ac.in/wp-content/uploads/2025/07/Jaipuria-Logo.jpg"
+            alt="Jaipuria Institute of Management" width="360" height="90"
+            class="h-auto w-[220px] object-contain sm:w-[250px] lg:w-[270px]">
+        </a>
+
+        <div class="hidden items-center gap-5 text-[14px] font-normal text-slate-700 xl:flex">
+          <a class="whitespace-nowrap transition hover:text-[#c77920]" href="#">Student Login</a>
+          <a class="whitespace-nowrap transition hover:text-[#c77920]" href="#">Recruiter Connect</a>
+          <a class="whitespace-nowrap transition hover:text-[#c77920]" href="#">Our Campuses</a>
+          <a class="whitespace-nowrap transition hover:text-[#c77920]" href="#">Contact Us</a>
+          <a href="#"
+            class="ml-1 whitespace-nowrap rounded-full bg-[#d47b16] px-6 py-2.5 text-[12px] font-bold tracking-wide text-white transition hover:bg-[#b9650d]">APPLY
+            NOW</a>
+          <button id="search-toggle" type="button"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100 hover:text-[#c77920]"
+            aria-label="Open search" aria-expanded="false" aria-controls="site-search">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.2 4.2"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 xl:hidden">
+          <a href="#"
+            class="rounded-full bg-[#d47b16] px-4 py-2.5 text-[11px] font-bold text-white sm:inline-flex">APPLY NOW</a>
+          <button id="mobile-menu-toggle" type="button"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-[#356f8b] hover:bg-slate-50"
+            aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
+            <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor"
+              stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-6 w-6" fill="none" stroke="currentColor"
+              stroke-width="2" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable desktop search -->
+      <div id="site-search" class="hidden border-t border-slate-100 bg-slate-50">
+        <form action="https://www.jaipuria.ac.in/" method="get"
+          class="mx-auto flex max-w-[1440px] justify-end gap-2 px-5 py-3 lg:px-10">
+          <label class="sr-only" for="site-search-input">Search Jaipuria website</label>
+          <input id="site-search-input" name="s" type="search" placeholder="Search..."
+            class="w-full max-w-sm rounded-md border border-slate-300 bg-white px-4 py-2 text-sm outline-none focus:border-[#356f8b]">
+          <button type="submit"
+            class="rounded-md bg-[#356f8b] px-5 py-2 text-sm font-semibold text-white hover:bg-[#285b73]">Search</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main navigation -->
+    <nav class="hidden bg-[#356f8b] text-white lg:block" aria-label="Main navigation">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-end gap-1 px-8">
+        <div class="nav-group relative">
+          <button
+            class="nav-link flex items-center gap-2 px-4 py-[17px] text-[14px] font-bold uppercase tracking-[.015em] transition hover:bg-white/10"
+            aria-expanded="false" aria-controls="menu-about">About Jaipuria
+            <svg class="chevron h-3 w-3 transition-transform" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+              <path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </button>
+          <div id="menu-about"
+            class="dropdown-panel absolute left-0 top-full hidden w-72 rounded-b-lg bg-white py-2 text-slate-700 shadow-xl">
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Our Story
+              &amp; Legacy</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Rankings
+              &amp; Accreditations</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Board &amp;
+              Management</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Faculty
+              &amp; Research</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">CLTA</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Alumni
+              Network</a>
+          </div>
+        </div>
+
+        <div class="nav-group relative">
+          <button
+            class="nav-link flex items-center gap-2 px-4 py-[17px] text-[14px] font-bold uppercase tracking-[.015em] transition hover:bg-white/10"
+            aria-expanded="false" aria-controls="menu-programmes">Programmes
+            <svg class="chevron h-3 w-3 transition-transform" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+              <path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </button>
+          <div id="menu-programmes"
+            class="dropdown-panel absolute left-0 top-full hidden w-72 rounded-b-lg bg-white py-2 text-slate-700 shadow-xl">
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">PGDM</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">PGDM
+              (Marketing)</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">PGDM
+              (Financial Services)</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">FPM</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Executive
+              Education</a>
+          </div>
+        </div>
+
+        <div class="nav-group relative">
+          <button
+            class="nav-link flex items-center gap-2 px-4 py-[17px] text-[14px] font-bold uppercase tracking-[.015em] transition hover:bg-white/10"
+            aria-expanded="false" aria-controls="menu-admissions">Admissions
+            <svg class="chevron h-3 w-3 transition-transform" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+              <path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </button>
+          <div id="menu-admissions"
+            class="dropdown-panel absolute left-0 top-full hidden w-72 rounded-b-lg bg-white py-2 text-slate-700 shadow-xl">
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Admission
+              Process</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Fees &amp;
+              Scholarships</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Admission
+              Guide</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">FAQs</a>
+          </div>
+        </div>
+
+        <a href="#"
+          class="px-4 py-[17px] text-[14px] font-bold uppercase tracking-[.015em] transition hover:bg-white/10">Placements
+          &amp; Careers</a>
+
+        <div class="nav-group relative">
+          <button
+            class="nav-link flex items-center gap-2 px-4 py-[17px] text-[14px] font-bold uppercase tracking-[.015em] transition hover:bg-white/10"
+            aria-expanded="false" aria-controls="menu-life">Life at Jaipuria
+            <svg class="chevron h-3 w-3 transition-transform" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+              <path d="m1 1 5 5 5-5" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </button>
+          <div id="menu-life"
+            class="dropdown-panel absolute left-0 top-full hidden w-72 rounded-b-lg bg-white py-2 text-slate-700 shadow-xl">
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Campus
+              &amp; Hostel</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Clubs &amp;
+              Committees</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">Events
+              &amp; Activities</a>
+            <a href="#"
+              class="block px-5 py-3 text-sm font-normal normal-case hover:bg-slate-50 hover:text-[#c77920]">AI Labs</a>
+          </div>
+        </div>
+
+        <a href="#"
+          class="px-4 py-[17px] text-[14px] font-bold uppercase tracking-[.015em] transition hover:bg-white/10">Global
+          Opportunities</a>
+      </div>
+    </nav>
+
+    <!-- Mobile navigation -->
+    <nav id="mobile-menu" class="hidden border-t border-slate-100 bg-white px-5 py-3 shadow-lg lg:hidden"
+      aria-label="Mobile navigation">
+      <div
+        class="mb-3 flex flex-wrap gap-x-4 gap-y-2 border-b border-slate-100 pb-3 text-xs font-normal text-slate-500">
+        <a href="#">Student Login</a><a href="#">Recruiter Connect</a><a href="#">Our Campuses</a><a href="#">Contact
+          Us</a>
+      </div>
+      <form action="https://www.jaipuria.ac.in/" method="get" class="mb-3 flex gap-2">
+        <label class="sr-only" for="mobile-search-input">Search Jaipuria website</label>
+        <input id="mobile-search-input" name="s" type="search" placeholder="Search..."
+          class="min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm">
+        <button type="submit" class="rounded-md bg-[#356f8b] px-4 py-2 text-sm font-semibold text-white">Search</button>
+      </form>
+      <div class="space-y-1">
+        <div>
+          <button
+            class="mobile-submenu-toggle flex w-full items-center justify-between rounded-md px-3 py-3 text-left text-sm font-bold uppercase text-[#356f8b] hover:bg-slate-50"
+            aria-expanded="false" aria-controls="mobile-about">About Jaipuria <span>+</span></button>
+          <div id="mobile-about" class="hidden border-l-2 border-amber-500 py-1 pl-4">
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Our Story &amp; Legacy</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Rankings &amp;
+              Accreditations</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Board &amp; Management</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Faculty &amp; Research</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">CLTA</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Alumni Network</a>
+          </div>
+        </div>
+        <div>
+          <button
+            class="mobile-submenu-toggle flex w-full items-center justify-between rounded-md px-3 py-3 text-left text-sm font-bold uppercase text-[#356f8b] hover:bg-slate-50"
+            aria-expanded="false" aria-controls="mobile-programmes">Programmes <span>+</span></button>
+          <div id="mobile-programmes" class="hidden border-l-2 border-amber-500 py-1 pl-4">
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">PGDM</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">PGDM (Marketing)</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">PGDM (Financial Services)</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">FPM</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Executive Education</a>
+          </div>
+        </div>
+        <div>
+          <button
+            class="mobile-submenu-toggle flex w-full items-center justify-between rounded-md px-3 py-3 text-left text-sm font-bold uppercase text-[#356f8b] hover:bg-slate-50"
+            aria-expanded="false" aria-controls="mobile-admissions">Admissions <span>+</span></button>
+          <div id="mobile-admissions" class="hidden border-l-2 border-amber-500 py-1 pl-4">
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Admission Process</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Fees &amp; Scholarships</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Admission Guide</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">FAQs</a>
+          </div>
+        </div>
+        <a href="#"
+          class="block rounded-md px-3 py-3 text-sm font-bold uppercase text-[#356f8b] hover:bg-slate-50">Placements
+          &amp; Careers</a>
+        <div>
+          <button
+            class="mobile-submenu-toggle flex w-full items-center justify-between rounded-md px-3 py-3 text-left text-sm font-bold uppercase text-[#356f8b] hover:bg-slate-50"
+            aria-expanded="false" aria-controls="mobile-life">Life at Jaipuria <span>+</span></button>
+          <div id="mobile-life" class="hidden border-l-2 border-amber-500 py-1 pl-4">
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Campus &amp; Hostel</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Clubs &amp; Committees</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">Events &amp; Activities</a>
+            <a class="block py-2 text-sm font-normal normal-case text-slate-600" href="#">AI Labs</a>
+          </div>
+        </div>
+        <a href="#"
+          class="block rounded-md px-3 py-3 text-sm font-bold uppercase text-[#356f8b] hover:bg-slate-50">Global
+          Opportunities</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro-section">
+      <div class="intro-inner">
+        <p class="eyebrow">JAIPURIA INSTITUTE OF MANAGEMENT</p>
+        <h1>Let’s understand your <span>profile.</span></h1>
+        <p class="intro-copy">Every career journey is different. Share a few details about your academic background and
+          interests to help our admissions team understand your profile better.</p>
+        <!-- <div class="intro-note"><span class="note-mark">i</span> Please enter the details below as accurately as possible. Fields marked with <b>*</b> are required.</div>
+      </div> -->
+    </section>
+
+    <section class="form-section" id="profile-form-section">
+      <div class="form-heading">
+        <p class="section-kicker">PROFILE DETAILS</p>
+        <h2>Tell us about yourself</h2>
+        <p>Fill in your personal, academic and entrance examination details.</p>
+      </div>
+
+      <form id="profile-form" novalidate>
+        <div class="form-card">
+          <div class="form-card-heading">
+            <span class="step-number">01</span>
+            <div>
+              <h3>Personal information</h3>
+              <p>How can our admissions team reach you?</p>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field full-width">
+              <label for="fullName">Full name <span>*</span></label>
+              <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name"
+                required>
+            </div>
+            <div class="field">
+              <label for="email">Email address <span>*</span></label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="mobile">Mobile number <span>*</span></label>
+              <input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10"
+                placeholder="10-digit mobile number" autocomplete="tel" required>
+              <small>Enter a 10-digit Indian mobile number.</small>
+            </div>
+            <div class="field full-width">
+              <label for="programme">Programme interested in <span>*</span></label>
+              <select id="programme" name="programme" required>
+                <option value="">Select a programme</option>
+                <option>PGDM</option>
+                <option>PGDM (Financial Services)</option>
+                <option>PGDM (Retail Management)</option>
+                <option>PGDM (Marketing)</option>
+                <option>PGDM (Service Management)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="form-card-heading">
+            <span class="step-number">02</span>
+            <div>
+              <h3>Academic background</h3>
+              <p>Tell us about your academic performance so far.</p>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="class10">Class 10 percentage <span>*</span></label>
+              <input id="class10" name="class10" type="number" step="any" placeholder="Enter percentage" required>
+            </div>
+            <div class="field">
+              <label for="class12">Class 12 percentage <span>*</span></label>
+              <input id="class12" name="class12" type="number" step="any" placeholder="Enter percentage" required>
+            </div>
+            <div class="field">
+              <label for="graduation">Graduation percentage / CGPA <span>*</span></label>
+              <input id="graduation" name="graduation" type="text" placeholder="Enter percentage or CGPA" required>
+            </div>
+            <div class="field">
+              <label for="experience">Full-time work experience (months)</label>
+              <input id="experience" name="experience" type="number" step="any" placeholder="e.g. 18">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="form-card-heading">
+            <span class="step-number">03</span>
+            <div>
+              <h3>Entrance examination details</h3>
+              <p>Add the scores or percentiles you have. You can leave fields that do not apply to you blank.</p>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label for="cat">CAT percentile</label><input id="cat" name="cat" type="text"
+                placeholder="Enter CAT percentile"></div>
+            <div class="field"><label for="xat">XAT percentile / score</label><input id="xat" name="xat" type="text"
+                placeholder="Enter XAT details"></div>
+            <div class="field"><label for="mat">MAT score / percentile</label><input id="mat" name="mat" type="text"
+                placeholder="Enter MAT details"></div>
+            <div class="field"><label for="cmat">CMAT score / percentile</label><input id="cmat" name="cmat" type="text"
+                placeholder="Enter CMAT details"></div>
+            <div class="field"><label for="nmat">NMAT score</label><input id="nmat" name="nmat" type="text"
+                placeholder="Enter NMAT score"></div>
+            <div class="field"><label for="snap">SNAP score / percentile</label><input id="snap" name="snap" type="text"
+                placeholder="Enter SNAP details"></div>
+            <div class="field"><label for="gmat">GMAT score</label><input id="gmat" name="gmat" type="text"
+                placeholder="Enter GMAT score"></div>
+            <div class="field"><label for="atma">ATMA percentile</label><input id="atma" name="atma" type="text"
+                placeholder="Enter ATMA percentile"></div>
+          </div>
+        </div>
+
+        <div class="form-submit">
+          <p>By submitting this form, you agree to be contacted by Jaipuria Institute of Management regarding your
+            enquiry.</p>
+          <button class="submit-button" type="submit">SUBMIT YOUR PROFILE <span aria-hidden="true">→</span></button>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="thank-you-section" id="thank-you-section" hidden aria-live="polite">
+      <div class="thank-you-icon" aria-hidden="true">✓</div>
+      <p class="section-kicker">SUBMISSION RECEIVED</p>
+      <h2>Thank you!</h2>
+      <p>Your details have been submitted successfully. Our admissions team will review the information and get in touch
+        with you if any additional details are required.</p>
+    </section>
+  </main>
+
+  <footer id="contact" class="bg-primary text-white">
+    <div class="max-w-[1200px] mx-auto p-5 lg:p-6">
+      <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div>
+          <h3 class="font-semibold mb-3 uppercase tracking-wide text-xs lg:text-sm">Quick Links</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#">PGDM Fee Portal</a></li>
+            <li><a href="#">AICTE Grievance Redressal</a></li>
+            <li><a href="#">AICTE Feedback</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Changemaker Series</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Jaipuria Events</a></li>
+            <li><a href="#">NIRF Rankings</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-3 uppercase tracking-wide text-xs lg:text-sm">PGDM/MBA Admissions
+          </h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#">PGDM/MBA Eligibility</a></li>
+            <li><a href="#">How to Apply for PGDM/MBA</a></li>
+            <li><a href="#">PGDM/MBA Course Fees</a></li>
+            <li><a href="#">PGDM/MBA Scholarship</a></li>
+            <li><a href="#">Download Brochure</a></li>
+          </ul>
+          <h3 class="font-semibold mt-5 mb-3 uppercase tracking-wide text-xs lg:text-sm">Information</h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#">Accreditations & Approvals</a></li>
+            <li><a href="#">Downloads</a></li>
+            <li><a href="#">CAPI</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-3 uppercase tracking-wide text-xs lg:text-sm">PGDM/MBA Programmes
+          </h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#">PGDM</a></li>
+            <li><a href="#">PGDM (Financial Services)</a></li>
+            <li><a href="#">PGDM (Retail Management)</a></li>
+            <li><a href="#">PGDM (Marketing)</a></li>
+            <li><a href="#">PGDM (Service Management)</a></li>
+            <li><a href="#">FPM (Doctoral Level)</a></li>
+            <li><a href="#">Online PGDM/MBA</a></li>
+            <li><a href="#">Executive Education</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold mb-3 uppercase tracking-wide text-xs lg:text-sm">Jaipuria Campuses</h3>
+          <ul class="space-y-3 text-xs">
+            <li>Jaipuria Institute of Management Lucknow <div class="ml-3 text-xs">› Virtual Tour</div>
+            </li>
+            <li>Jaipuria Institute of Management Noida <div class="ml-3 text-xs">› Virtual Tour</div>
+            </li>
+            <li>Jaipuria Institute of Management Jaipur <div class="ml-3 text-xs">› Virtual Tour</div>
+            </li>
+            <li>Jaipuria Institute of Management Indore <div class="ml-3 text-xs">› Virtual Tour</div>
+            </li>
+            <li class="text-xs pt-2">AIU Recognized PGDM courses Equivalent to MBA</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/30 mt-6 pt-5 text-[11px] leading-relaxed">
+        <p>
+          Disclaimer: Jaipuria Institute of Management operates campuses at Noida, Lucknow, Jaipur, and
+          Indore under the same group and governance. The Jaipuria Institute of Management campuses
+          mentioned above are not affiliated with or associated with any other higher education/management
+          institute using the "Jaipuria" name, including business institutes located in Ghaziabad or
+          operated by other groups.
+        </p>
+      </div>
+
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 mt-4 text-xs text-center md:text-left">
+        <div class="order-3 md:order-1">
+          &copy; 2026 Jaipuria Institute of Management. All Rights Reserved.
+        </div>
+        <div class="flex gap-4 order-2">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Sitemap</a>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 text-xl lg:text-2xl order-1 md:order-3">
+          <span class="hover:scale-110 transition"><i class="fa-brands fa-facebook"></i></span>
+          <span class="hover:scale-110 transition"><i class="fa-brands fa-x-twitter"></i></span>
+          <span class="hover:scale-110 transition"><i class="fa-brands fa-youtube"></i></span>
+          <span class="hover:scale-110 transition"><i class="fa-brands fa-linkedin"></i></span>
+          <span class="hover:scale-110 transition"><i class="fa-brands fa-instagram"></i></span>
+          <span class="hover:scale-110 transition"><i class="fa-brands fa-whatsapp"></i></span>
+          <span class="hover:scale-110 transition"><i class="fa-brands fa-telegram"></i></span>
+          <span class="hover:scale-110 transition"><i class="fa-brands fa-quora"></i></span>
+          <span class="hover:scale-110 transition"><i class="fa-solid fa-rss"></i></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
