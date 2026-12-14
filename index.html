@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Share your academic profile with Jaipuria Institute of Management.">
+  <link rel="icon" type="image/png" href="https://www.jaipuria.ac.in/wp-content/uploads/2022/05/favicon.png">
   <title>Profile Assessment | Jaipuria Institute of Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +80,9 @@
 
         <div class="flex items-center gap-2 xl:hidden">
           <a href="#"
-            class="rounded-full bg-[#d47b16] px-4 py-2.5 text-[11px] font-bold text-white sm:inline-flex">APPLY NOW</a>
+            class="hidden rounded-full bg-[#d47b16] px-4 py-2.5 text-[11px] font-bold text-white sm:inline-flex">
+            APPLY NOW
+          </a>
           <button id="mobile-menu-toggle" type="button"
             class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-[#356f8b] hover:bg-slate-50"
             aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
@@ -417,13 +420,61 @@
       </form>
     </section>
 
+
     <section class="thank-you-section" id="thank-you-section" hidden aria-live="polite">
-      <div class="thank-you-icon" aria-hidden="true">✓</div>
-      <p class="section-kicker">SUBMISSION RECEIVED</p>
-      <h2>Thank you!</h2>
-      <p>Your details have been submitted successfully. Our admissions team will review the information and get in touch
-        with you if any additional details are required.</p>
+
+      <!-- Thank You Title Bar -->
+      <div class="thank-you-banner">
+        <h2>THANK YOU</h2>
+      </div>
+
+      <!-- Thank You Content -->
+      <div class="thank-you-content">
+
+        <p class="thank-you-message">
+          Thank you for submitting your details through the Jaipuria
+          profile form. Our admissions team is currently reviewing
+          your profile.
+        </p>
+
+        <p class="thank-you-message">
+          If any additional information is required, our team will
+          get in touch with you shortly.
+        </p>
+
+        <p class="contact-intro">
+          For admission-related queries, you may contact us at:
+        </p>
+
+        <!-- Contact Details -->
+        <div class="contact-grid">
+
+          <div class="contact-item">
+            <span class="contact-icon">☎</span>
+            <span>+91 90000 00000 (Admissions)</span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">✉</span>
+            <span>admissions@example.com</span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">☎</span>
+            <span>+91 91111 11111 (Programme Enquiries)</span>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">✉</span>
+            <span>pgdm@example.com</span>
+          </div>
+
+        </div>
+
+      </div>
+
     </section>
+
   </main>
 
   <footer id="contact" class="bg-primary text-white">

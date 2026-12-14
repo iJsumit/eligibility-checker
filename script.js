@@ -18,6 +18,8 @@ function initApp() {
   initSearchToggle();
 }
 
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHxSfF5t4qpUMeZFhJBNgPTegriJGNJEDo9NPViKKaBdnpZFyc4c5UruvKoLBZhR4kVg/exec';
+
 
 /* =========================================
    FORM INITIALIZATION
@@ -80,17 +82,50 @@ function validateForm(form, mobileInput) {
    FORM SUBMISSION
 ========================================= */
 
-function handleFormSubmit(event) {
+
+async function handleFormSubmit(event) {
   event.preventDefault();
 
   const form = event.currentTarget;
   const mobileInput = document.getElementById('mobile');
+  const submitButton = form.querySelector('.submit-button');
+  const errorMessage = document.getElementById('form-error');
 
   if (!validateForm(form, mobileInput)) return;
 
-  // Google Sheets integration will be added later.
-  showThankYou();
+  const formData = Object.fromEntries(
+    new FormData(form).entries()
+  );
+
+  try {
+    submitButton.disabled = true;
+    submitButton.textContent = 'SUBMITTING...';
+
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify(formData)
+    });
+
+    showThankYou();
+
+  } catch (error) {
+    console.error('Form submission error:', error);
+
+    if (errorMessage) {
+      errorMessage.textContent =
+        'Unable to submit your details. Please try again.';
+    }
+
+    submitButton.disabled = false;
+    submitButton.innerHTML =
+      'SUBMIT YOUR PROFILE <span aria-hidden="true">→</span>';
+  }
 }
+
 
 
 /* =========================================

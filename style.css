@@ -552,7 +552,7 @@ label span {
   }
 
   .intro-section {
-    padding: 48px 20px 42px;
+    padding: 20px 10px 10px;
   }
 
   .intro-copy {
@@ -566,7 +566,7 @@ label span {
   }
 
   .form-section {
-    padding: 44px 16px 54px;
+    padding: 0 16px 0px;
   }
 
   .form-card {
@@ -654,4 +654,137 @@ label span {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+
+/* =========================================
+   THANK YOU PAGE
+========================================= */
+
+.thank-you-section {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 35px;
+  text-align: center;
+}
+
+.thank-you-section[hidden] {
+  display: none;
+}
+
+/* Title Banner */
+.thank-you-banner {
+  width: 100%;
+  background: #326d8a;
+  /* padding: 20px 15px; */
+  text-align: center;
+}
+
+.thank-you-banner h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Main Content */
+.thank-you-content {
+  width: min(100% - 32px, 1050px);
+  margin: 25px auto 0;
+  text-align: center;
+}
+
+.thank-you-message {
+  margin: 0 auto 6px;
+  color: #303b42;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Contact Introduction */
+.contact-intro {
+  /* margin: 28px 0 22px; */
+  margin-bottom: 10px;
+  color: #303b42;
+  font-size: 17px;
+}
+
+/* Contact Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 900px;
+  margin: 0 auto;
+  border: 1px solid #b7a77e;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 78px;
+  padding: 16px;
+  border-bottom: 1px solid #b7a77e;
+  color: #303b42;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.contact-item:nth-child(odd) {
+  border-right: 1px solid #b7a77e;
+}
+
+.contact-item:nth-last-child(-n+2) {
+  border-bottom: 0;
+}
+
+.contact-icon {
+  color: #d67b19;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 650px) {
+
+  .thank-you-banner {
+    padding: 10px 0;
+  }
+
+  .thank-you-banner h2 {
+    font-size: 23px;
+  }
+
+  .thank-you-content {
+    margin-top: 20px;
+  }
+
+  .thank-you-message {
+    font-size: 14px;
+  }
+
+  .contact-intro {
+    font-size: 14px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-item {
+    justify-content: flex-start;
+    min-height: 65px;
+    font-size: 13px;
+    border-right: 0 !important;
+    border-bottom: 1px solid #b7a77e !important;
+  }
+
+  .contact-item:last-child {
+    border-bottom: 0 !important;
+  }
 }
