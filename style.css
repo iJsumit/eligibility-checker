@@ -678,7 +678,7 @@ label span {
 /* Title Banner */
 .thank-you-banner {
   width: 100%;
-  background: #326d8a;
+  background: #CC671F;
   /* padding: 20px 15px; */
   text-align: center;
 }
@@ -787,4 +787,14 @@ label span {
   .contact-item:last-child {
     border-bottom: 0 !important;
   }
+}
+
+
+body.thank-you-mode .intro-section,
+body.thank-you-mode #profile-form-section {
+  display: none !important;
+}
+
+body.thank-you-mode .thank-you-section {
+  margin-top: 30px;
 }

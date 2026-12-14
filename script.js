@@ -132,6 +132,7 @@ async function handleFormSubmit(event) {
    THANK YOU SECTION
 ========================================= */
 
+
 function showThankYou() {
   const formSection = document.getElementById('profile-form-section');
   const thankYouSection = document.getElementById('thank-you-section');
@@ -141,11 +142,16 @@ function showThankYou() {
   formSection.hidden = true;
   thankYouSection.hidden = false;
 
+  // Hide header and intro only on Thank You state
+  document.body.classList.add('thank-you-mode');
+
+  // Start viewport from the Thank You strip
   thankYouSection.scrollIntoView({
     behavior: 'smooth',
-    block: 'center'
+    block: 'start'
   });
 }
+
 
 
 /* =========================================
