@@ -27,7 +27,7 @@ body {
 }
 
 a {
-  color: inherit;
+  color: #fff;
   text-decoration: none;
 }
 
@@ -122,8 +122,8 @@ a {
 }
 
 .intro-section {
-  background: linear-gradient(115deg, #edf5f7 0%, #f8f8f5 55%, #f7eee4 100%);
-  padding: 20px 24px;
+  /* background: linear-gradient(115deg, #edf5f7 0%, #f8f8f5 55%, #f7eee4 100%); */
+  padding: 20px 0;
 }
 
 .intro-inner {
@@ -143,7 +143,7 @@ a {
 
 h1 {
   margin: 0;
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(32px, 4vw, 35px);
   line-height: 1.18;
   font-weight: 800;
   letter-spacing: -1.5px;
@@ -155,7 +155,7 @@ h1 span {
 
 .intro-copy {
   max-width: 760px;
-  margin: 18px auto 22px;
+  margin: 15px auto 10px;
   color: #53616a;
   font-size: 16px;
 }
@@ -192,7 +192,7 @@ label span {
 .form-section {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 20px 24px;
+  padding: 0 24px 20px;
 }
 
 .form-heading {
@@ -208,7 +208,7 @@ label span {
 }
 
 .form-heading>p:last-child {
-  margin: 10px 0 0;
+  /* margin: 10px 0 0; */
   color: var(--muted);
   font-size: 14px;
 }
@@ -216,9 +216,10 @@ label span {
 .form-card {
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 28px 30px 30px;
+  padding: 15px 30px 20px;
   margin-bottom: 20px;
-  background: #fff;
+  /* background: #fff; */
+  background: linear-gradient(115deg, #edf5f7 0%, #f8f8f5 55%, #f7eee4 100%);
   box-shadow: 0 8px 28px rgba(34, 65, 80, .045);
 }
 
@@ -226,8 +227,8 @@ label span {
   display: flex;
   align-items: center;
   gap: 15px;
-  padding-bottom: 22px;
-  margin-bottom: 24px;
+  padding-bottom: 15px;
+  /* margin-bottom: 24px; */
   border-bottom: 1px solid #edf0f2;
 }
 
@@ -246,6 +247,7 @@ label span {
 .form-card-heading h3 {
   margin: 0;
   font-size: 18px;
+  font-weight: 700;
 }
 
 .form-card-heading p {
@@ -270,7 +272,7 @@ label span {
 
 .field label {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
   font-size: 12px;
   font-weight: 700;
   color: #303b42;
@@ -280,7 +282,7 @@ label span {
 .field select {
   display: block;
   width: 100%;
-  min-height: 48px;
+  min-height: 40px;
   border: 1px solid #d5dde1;
   border-radius: 6px;
   padding: 0 14px;
@@ -620,4 +622,36 @@ label span {
   .footer-column a {
     font-size: 10px;
   }
+}
+
+
+/* Footer visibility fix */
+#contact {
+  display: block;
+  width: 100%;
+  background-color: #356C8E;
+  color: #ffffff;
+  padding: 42px 24px 24px;
+}
+
+#contact a,
+#contact h3,
+#contact p,
+#contact li,
+#contact div {
+  color: inherit;
+}
+
+#contact a {
+  text-decoration: none;
+}
+
+#contact a:hover {
+  text-decoration: underline;
+}
+
+#contact ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
