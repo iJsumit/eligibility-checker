@@ -49,20 +49,17 @@ function initThankYouMessage() {
   const status = sessionStorage.getItem('eligibilityStatus');
 
   if (status === 'eligible') {
-    heading.textContent = 'Congratulations! You Meet the Eligibility Criteria!';
+    heading.textContent = "You're One Step Closer to Your Scholarship!";
 
     message.textContent =
       'Based on the information shared, your profile meets our minimum eligibility criteria. Our admissions counsellor will connect with you shortly to guide you through the scholarship and admission process.';
 
   } else {
-    heading.textContent = "You're One Step Closer to Your Scholarship!";
+    heading.textContent = "Thank You for Sharing Your Profile!";
 
     message.textContent =
       'Our admissions counsellor will connect with you shortly to assess your scholarship eligibility and guide you through the next steps.';
   }
-
-  // Clear status after displaying the message
-  sessionStorage.removeItem('eligibilityStatus');
 }
 
 
