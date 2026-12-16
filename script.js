@@ -16,6 +16,7 @@ function initApp() {
   initDesktopDropdowns();
   initMobileNavigation();
   initSearchToggle();
+  initThankYouMessage();
 }
 
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHxSfF5t4qpUMeZFhJBNgPTegriJGNJEDo9NPViKKaBdnpZFyc4c5UruvKoLBZhR4kVg/exec';
@@ -35,6 +36,35 @@ function initForm() {
 
   form.addEventListener('submit', handleFormSubmit);
 }
+
+
+
+function initThankYouMessage() {
+  const heading = document.getElementById('thank-you-heading');
+  const message = document.getElementById('thank-you-message');
+
+  // Run only on Thank You page
+  if (!heading || !message) return;
+
+  const status = sessionStorage.getItem('eligibilityStatus');
+
+  if (status === 'eligible') {
+    heading.textContent = 'Congratulations! You Meet the Eligibility Criteria!';
+
+    message.textContent =
+      'Based on the information shared, your profile meets our minimum eligibility criteria. Our admissions counsellor will connect with you shortly to guide you through the scholarship and admission process.';
+
+  } else {
+    heading.textContent = "You're One Step Closer to Your Scholarship!";
+
+    message.textContent =
+      'Our admissions counsellor will connect with you shortly to assess your scholarship eligibility and guide you through the next steps.';
+  }
+
+  // Clear status after displaying the message
+  sessionStorage.removeItem('eligibilityStatus');
+}
+
 
 
 /* =========================================
@@ -97,6 +127,60 @@ async function handleFormSubmit(event) {
 
   const formData = Object.fromEntries(
     new FormData(form).entries()
+  );
+
+
+  // =========================================
+  // ELIGIBILITY CHECK
+  // =========================================
+
+  const getScore = (value) => {
+    if (value === undefined || value.trim() === '') {
+      return null;
+    }
+
+    const score = Number(value);
+    return Number.isFinite(score) ? score : null;
+  };
+
+  // Academic scores
+  const class10 = getScore(formData.class10);
+  const class12 = getScore(formData.class12);
+  const graduation = getScore(formData.graduation);
+
+  // Entrance exam scores
+  const cat = getScore(formData.cat);
+  const xat = getScore(formData.xat);
+  const mat = getScore(formData.mat);
+  const cmat = getScore(formData.cmat);
+  const gmat = getScore(formData.gmat);
+
+  // Academic eligibility: all three must match
+  const academicEligible =
+    class10 !== null && class10 >= 85 &&
+    class12 !== null && class12 >= 85 &&
+    graduation !== null && graduation >= 60;
+
+  // Entrance exam eligibility: any one must match
+  const examEligible =
+    (cat !== null && cat >= 70) ||
+    (xat !== null && xat >= 70) ||
+    (mat !== null && mat >= 85) ||
+    (cmat !== null && cmat >= 85) ||
+    (gmat !== null && gmat >= 90);
+
+  // Final eligibility
+  const eligible = academicEligible || examEligible;
+
+  console.log('Academic Eligibility:', academicEligible);
+  console.log('Entrance Exam Eligibility:', examEligible);
+  console.log('FINAL ELIGIBILITY:', eligible ? 'ELIGIBLE' : 'NOT ELIGIBLE');
+
+
+  // Save eligibility status for Thank You page
+  sessionStorage.setItem(
+    'eligibilityStatus',
+    eligible ? 'eligible' : 'not-eligible'
   );
 
   try {
