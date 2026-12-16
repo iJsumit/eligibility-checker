@@ -155,7 +155,7 @@ h1 span {
 
 .intro-copy {
   max-width: 760px;
-  margin: 15px auto 10px;
+  margin: 8px auto;
   color: #53616a;
   font-size: 16px;
 }
@@ -330,8 +330,8 @@ label span {
   background: var(--orange);
   color: white;
   font: inherit;
-  font-weight: 800;
-  letter-spacing: .4px;
+  font-weight: 700;
+  letter-spacing: .8px;
   cursor: pointer;
   transition: background .2s, transform .2s;
 }
@@ -339,6 +339,11 @@ label span {
 .submit-button:hover {
   background: #bd6812;
   transform: translateY(-1px);
+}
+
+.below-cta {
+  font-size: 13px;
+  padding-top: 8px;
 }
 
 .submit-button span {
@@ -678,17 +683,22 @@ label span {
 /* Title Banner */
 .thank-you-banner {
   width: 100%;
-  background: #CC671F;
+  /* background: #CC671F; */
   /* padding: 20px 15px; */
+  padding-top: 20px;
   text-align: center;
 }
 
 .thank-you-banner h2 {
   margin: 0;
-  color: #ffffff;
-  font-size: 25px;
+  color: #000000;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: 0.5px;
+}
+
+.color-orange {
+  color: #CC671F;
 }
 
 /* Main Content */
@@ -708,7 +718,8 @@ label span {
 /* Contact Introduction */
 .contact-intro {
   /* margin: 28px 0 22px; */
-  margin-bottom: 10px;
+  /* margin-bottom: 10px; */
+  padding-top: 15px;
   color: #303b42;
   font-size: 17px;
 }

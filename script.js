@@ -83,6 +83,8 @@ function validateForm(form, mobileInput) {
 ========================================= */
 
 
+
+
 async function handleFormSubmit(event) {
   event.preventDefault();
 
@@ -110,10 +112,10 @@ async function handleFormSubmit(event) {
       body: JSON.stringify(formData)
     });
 
-    showThankYou();
+    window.location.href = 'thank-you.html';
 
   } catch (error) {
-    console.error('Form submission error:', error);
+    console.error('Submission error:', error);
 
     if (errorMessage) {
       errorMessage.textContent =
@@ -121,10 +123,11 @@ async function handleFormSubmit(event) {
     }
 
     submitButton.disabled = false;
-    submitButton.innerHTML =
-      'SUBMIT YOUR PROFILE <span aria-hidden="true">→</span>';
+    submitButton.textContent = 'CHECK MY ELIGIBILITY';
   }
 }
+
+
 
 
 
