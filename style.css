@@ -41,15 +41,6 @@ a {
   text-align: center;
 }
 
-.eyebrow,
-.section-kicker {
-  color: var(--blue);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin: 0 0 12px;
-}
-
 h1 {
   margin: 0;
   font-size: clamp(32px, 4vw, 35px);
@@ -69,57 +60,10 @@ h1 span {
   font-size: 16px;
 }
 
-.intro-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #5d6970;
-  font-size: 12px;
-  background: rgba(255, 255, 255, .72);
-  border: 1px solid #e1e8e9;
-  border-radius: 30px;
-  padding: 8px 16px;
-}
-
-.note-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: var(--blue);
-  color: white;
-  font-weight: 700;
-  font-size: 11px;
-}
-
-.intro-note b,
-label span {
-  color: #c4513f;
-}
-
 .form-section {
   max-width: 1040px;
   margin: 0 auto;
   padding: 0 24px 20px;
-}
-
-.form-heading {
-  text-align: center;
-  margin-bottom: 34px;
-}
-
-.form-heading h2,
-.thank-you-section h2 {
-  margin: 0;
-  font-size: clamp(26px, 3vw, 34px);
-  letter-spacing: -.7px;
-}
-
-.form-heading>p:last-child {
-  /* margin: 10px 0 0; */
-  color: var(--muted);
-  font-size: 14px;
 }
 
 .form-card {
@@ -173,10 +117,6 @@ label span {
 
 .field {
   min-width: 0;
-}
-
-.full-width {
-  grid-column: 1 / -1;
 }
 
 .field label {
@@ -310,14 +250,6 @@ label span {
     min-height: 96px;
   }
 
-  .brand {
-    flex-basis: 290px;
-  }
-
-  .brand img {
-    width: 290px;
-  }
-
   .utility-nav {
     gap: 14px;
     font-size: 12px;
@@ -337,14 +269,6 @@ label span {
   .header-main {
     min-height: 76px;
     padding: 10px 18px;
-  }
-
-  .brand {
-    flex: 0 1 245px;
-  }
-
-  .brand img {
-    width: 245px;
   }
 
   .menu-toggle {
@@ -417,10 +341,6 @@ label span {
     gap: 16px;
   }
 
-  .full-width {
-    grid-column: auto;
-  }
-
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 20px;
@@ -444,14 +364,6 @@ label span {
 }
 
 @media (max-width: 420px) {
-  .brand {
-    flex-basis: 210px;
-  }
-
-  .brand img {
-    width: 210px;
-  }
-
   .form-card-heading h3 {
     font-size: 16px;
   }
