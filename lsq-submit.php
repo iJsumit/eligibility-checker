@@ -1,68 +1,138 @@
 <?php
-header('Content-Type: application/json; charset=utf-8');
+declare(strict_types=1);
 
-function respond($success, $message, $extra = [])
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+
+function respond(int $statusCode, bool $success, string $message, array $extra = []): never
 {
-    http_response_code($success ? 200 : 500);
-    echo json_encode(array_merge([
-        'success' => $success,
-        'message' => $message
-    ], $extra));
+    http_response_code($statusCode);
+
+    echo json_encode(
+        array_merge([
+            'success' => $success,
+            'message' => $message
+        ], $extra),
+        JSON_UNESCAPED_SLASHES
+    );
+
     exit;
 }
 
-// Allow POST only
+// Only accept POST requests
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    respond(false, 'Method not allowed');
+    header('Allow: POST');
+    respond(405, false, 'Method not allowed');
 }
 
-// Read .env from the parent directory of public_html
+// Basic JSON content validation
+$contentType = $_SERVER['CONTENT_TYPE'] ?? '';
+
+if (stripos($contentType, 'application/json') === false) {
+    respond(415, false, 'Content-Type must be application/json');
+}
+
+// Read environment configuration
 $envPath = dirname(__DIR__) . '/.env';
 
-if (!file_exists($envPath)) {
-    respond(false, 'Server configuration not found');
+if (!is_readable($envPath)) {
+    respond(500, false, 'Server configuration not found');
 }
 
 $env = parse_ini_file($envPath, false, INI_SCANNER_RAW);
 
-if (!$env) {
-    respond(false, 'Unable to read server configuration');
+if (!is_array($env)) {
+    respond(500, false, 'Unable to read server configuration');
 }
 
 $accessKey = trim($env['LSQ_ACCESS_KEY'] ?? '', "\"'");
 $secretKey = trim($env['LSQ_SECRET_KEY'] ?? '', "\"'");
 $apiUrl = trim($env['LSQ_API_URL'] ?? '', "\"'");
 
-if (!$accessKey || !$secretKey || !$apiUrl) {
-    respond(false, 'LeadSquared configuration is incomplete');
+if ($accessKey === '' || $secretKey === '' || $apiUrl === '') {
+    respond(500, false, 'LeadSquared configuration is incomplete');
 }
 
-// Read incoming form data
-$input = json_decode(file_get_contents('php://input'), true);
-
-if (!is_array($input)) {
-    respond(false, 'Invalid form data');
+// Validate configured API URL
+if (
+    !filter_var($apiUrl, FILTER_VALIDATE_URL) ||
+    strtolower((string) parse_url($apiUrl, PHP_URL_SCHEME)) !== 'https'
+) {
+    respond(500, false, 'Invalid LeadSquared API URL');
 }
 
-// Basic validation
-$fullName = trim($input['fullName'] ?? '');
-$mobile = preg_replace('/\D/', '', $input['mobile'] ?? '');
-$email = trim($input['email'] ?? '');
+// Read incoming JSON
+$rawInput = file_get_contents('php://input');
+$input = json_decode($rawInput ?: '', true);
+
+if (!is_array($input) || json_last_error() !== JSON_ERROR_NONE) {
+    respond(400, false, 'Invalid JSON data');
+}
+
+// Validate contact details
+$fullName = trim((string) ($input['fullName'] ?? ''));
+$mobile = preg_replace('/\D/', '', (string) ($input['mobile'] ?? ''));
+$email = trim((string) ($input['email'] ?? ''));
 
 if (
-    $fullName === '' || !preg_match('/^[6-9]\d{9}$/', $mobile) ||
+    $fullName === '' ||
+    !preg_match('/^[6-9]\d{9}$/', $mobile) ||
     !filter_var($email, FILTER_VALIDATE_EMAIL)
 ) {
-    respond(false, 'Please provide valid contact details');
+    respond(422, false, 'Please provide valid contact details');
 }
 
-// LeadSquared field mapping
+// Prepare LeadSquared payload
 $leadData = [
     ['Attribute' => 'FirstName', 'Value' => $fullName],
     ['Attribute' => 'Phone', 'Value' => $mobile],
-    ['Attribute' => 'EmailAddress', 'Value' => $email]
+    ['Attribute' => 'EmailAddress', 'Value' => $email],
 ];
+
+// All academic and entrance exam fields
+$fieldMapping = [
+    'class10' => 'mx_10th_Details',
+    'class12' => 'mx_12th_Details',
+    'graduation' => 'mx_Graduation_Percentage',
+    'cat' => 'mx_Percentile_CAT',
+    'xat' => 'mx_Percentile_XAT',
+    'mat' => 'mx_Percentile_MAT',
+    'cmat' => 'mx_Percentile_CMAT',
+    'gmat' => 'mx_GMAT_Percentile'
+];
+
+foreach ($fieldMapping as $formField => $lsqField) {
+    if (!array_key_exists($formField, $input)) {
+        continue;
+    }
+
+    $value = trim((string) $input[$formField]);
+
+    if ($value === '') {
+        continue;
+    }
+
+    if (!is_numeric($value)) {
+        respond(422, false, 'Invalid value for ' . $formField);
+    }
+
+    $leadData[] = [
+        'Attribute' => $lsqField,
+        'Value' => $value
+    ];
+}
+
+// Encode payload
+$jsonPayload = json_encode($leadData);
+
+if ($jsonPayload === false) {
+    respond(500, false, 'Unable to prepare lead data');
+}
+
+// Check cURL availability
+if (!function_exists('curl_init')) {
+    respond(500, false, 'PHP cURL extension is not enabled');
+}
 
 // Send request to LeadSquared
 $ch = curl_init($apiUrl);
@@ -70,33 +140,62 @@ $ch = curl_init($apiUrl);
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_POST => true,
-    CURLOPT_POSTFIELDS => json_encode($leadData),
+    CURLOPT_POSTFIELDS => $jsonPayload,
     CURLOPT_HTTPHEADER => [
         'Content-Type: application/json',
+        'Accept: application/json',
         'x-LSQ-AccessKey: ' . $accessKey,
         'x-LSQ-SecretKey: ' . $secretKey
     ],
-    CURLOPT_TIMEOUT => 30
+    CURLOPT_CONNECTTIMEOUT => 10,
+    CURLOPT_TIMEOUT => 30,
+    CURLOPT_SSL_VERIFYPEER => true,
+    CURLOPT_SSL_VERIFYHOST => 2
 ]);
 
 $response = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-$curlError = curl_error($ch);
+$httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
 if ($response === false) {
-    respond(false, 'LeadSquared connection failed');
+    $curlError = curl_error($ch);
+    error_log('LeadSquared cURL error: ' . $curlError);
+
+    unset($ch);
+
+    respond(502, false, 'Unable to connect to LeadSquared');
 }
 
-$result = json_decode($response, true);
+unset($ch);
+
+// Parse LeadSquared response
+$lsqResult = json_decode($response, true);
 
 if ($httpCode < 200 || $httpCode >= 300) {
-    respond(false, 'LeadSquared rejected the request', [
+    error_log(
+        'LeadSquared API error. HTTP: ' . $httpCode .
+        ' Response: ' . substr($response, 0, 2000)
+    );
+
+    respond(502, false, 'LeadSquared rejected the request', [
         'httpCode' => $httpCode
     ]);
 }
 
-echo json_encode([
-    'success' => true,
-    'message' => 'Lead submitted',
-    'leadSquaredResponse' => $result
+// HTTP 200 alone does not guarantee successful lead capture
+if (
+    !is_array($lsqResult) ||
+    ($lsqResult['Status'] ?? '') !== 'Success'
+) {
+    error_log(
+        'LeadSquared unsuccessful response: ' .
+        substr($response, 0, 2000)
+    );
+
+    respond(502, false, 'LeadSquared did not confirm lead submission');
+}
+
+// Success
+respond(200, true, 'Lead submitted successfully', [
+    'leadId' => $lsqResult['Message']['Id'] ?? null,
+    'isCreated' => $lsqResult['Message']['IsCreated'] ?? null
 ]);

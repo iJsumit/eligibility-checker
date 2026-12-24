@@ -184,15 +184,38 @@ async function handleFormSubmit(event) {
     submitButton.disabled = true;
     submitButton.textContent = 'SUBMITTING...';
 
-    await fetch(GOOGLE_SCRIPT_URL, {
+    // 1. Submit lead to LeadSquared
+    const lsqResponse = await fetch('/lsq-submit.php', {
       method: 'POST',
-      mode: 'no-cors',
       headers: {
-        'Content-Type': 'text/plain;charset=utf-8'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify(formData)
     });
 
+    const lsqResult = await lsqResponse.json();
+
+    if (!lsqResponse.ok || !lsqResult.success) {
+      throw new Error(lsqResult.message || 'LeadSquared submission failed');
+    }
+
+    console.log('LeadSquared response:', lsqResult);
+
+    // 2. Submit data to Google Sheets
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(formData)
+      });
+    } catch (sheetError) {
+      console.error('Google Sheets submission error:', sheetError);
+    }
+
+    // 3. Redirect after LeadSquared success
     window.location.href = 'thank-you.html';
 
   } catch (error) {
