@@ -1,10 +1,39 @@
+document.addEventListener('DOMContentLoaded', initApp);
 
 /* =========================================
-   JAIPURIA PROFILE FORM
-   Main JavaScript
+   UTM TRACKING
 ========================================= */
 
-document.addEventListener('DOMContentLoaded', initApp);
+const UTM_KEYS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content'
+];
+
+function initUtmTracking() {
+  const params = new URLSearchParams(window.location.search);
+
+  // Check whether the current URL contains any UTM parameter
+  const hasUtmParams = UTM_KEYS.some(key => params.has(key));
+
+  if (!hasUtmParams) return;
+
+  // Save the latest UTM values for this browsing session
+  UTM_KEYS.forEach(key => {
+    sessionStorage.setItem(key, params.get(key) || '');
+  });
+}
+
+function getUtmData() {
+  return Object.fromEntries(
+    UTM_KEYS.map(key => [
+      key,
+      sessionStorage.getItem(key) || ''
+    ])
+  );
+}
 
 
 /* =========================================
@@ -12,6 +41,7 @@ document.addEventListener('DOMContentLoaded', initApp);
 ========================================= */
 
 function initApp() {
+  initUtmTracking();
   initForm();
   initDesktopDropdowns();
   initMobileNavigation();
@@ -122,6 +152,8 @@ async function handleFormSubmit(event) {
   const formData = Object.fromEntries(
     new FormData(form).entries()
   );
+  // Attach UTM parameters to lead data
+  Object.assign(formData, getUtmData());
 
   // =========================================
   // ELIGIBILITY CHECK
