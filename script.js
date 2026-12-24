@@ -22,7 +22,9 @@ function initUtmTracking() {
 
   // Save the latest UTM values for this browsing session
   UTM_KEYS.forEach(key => {
-    sessionStorage.setItem(key, params.get(key) || '');
+    if (params.has(key)) {
+      sessionStorage.setItem(key, params.get(key) || '');
+    }
   });
 }
 

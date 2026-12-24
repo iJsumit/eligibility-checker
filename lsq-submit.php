@@ -106,6 +106,17 @@ $fieldMapping = [
     'utm_content' => 'mx_UTM_Content'
 ];
 
+$numericFields = [
+    'class10',
+    'class12',
+    'graduation',
+    'cat',
+    'xat',
+    'mat',
+    'cmat',
+    'gmat'
+];
+
 foreach ($fieldMapping as $formField => $lsqField) {
     if (!array_key_exists($formField, $input)) {
         continue;
@@ -117,7 +128,10 @@ foreach ($fieldMapping as $formField => $lsqField) {
         continue;
     }
 
-    if (!is_numeric($value)) {
+    if (
+        in_array($formField, $numericFields, true) &&
+        !is_numeric($value)
+    ) {
         respond(422, false, 'Invalid value for ' . $formField);
     }
 
