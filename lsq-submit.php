@@ -98,7 +98,12 @@ $fieldMapping = [
     'xat' => 'mx_Percentile_XAT',
     'mat' => 'mx_Percentile_MAT',
     'cmat' => 'mx_Percentile_CMAT',
-    'gmat' => 'mx_GMAT_Percentile'
+    'gmat' => 'mx_GMAT_Percentile',
+    'utm_source' => 'mx_UTM_Source',
+    'utm_medium' => 'mx_UTM_Medium',
+    'utm_campaign' => 'mx_UTM_Campaign',
+    'utm_term' => 'mx_UTM_Term',
+    'utm_content' => 'mx_UTM_Content'
 ];
 
 foreach ($fieldMapping as $formField => $lsqField) {
